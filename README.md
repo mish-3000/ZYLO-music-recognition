@@ -88,13 +88,11 @@ In pgAdmin, run `CREATE DATABASE "SHAZAM";` first, then open a Query Tool on the
 
 ### 4. Set your PostgreSQL password
 
-Open `databaseconn.py` and set your password on this line:
+Set it as an environment variable before running:
 
-```python
-conn = psycopg.connect(host="localhost", dbname="SHAZAM", user="postgres", password="12345678", port="5432", row_factory=dict_row)
-```
-
-Do the same in `check.py` if you want to use it.
+    set ZYLO_DB_PASSWORD=yourpassword            # Windows (cmd)
+    $env:ZYLO_DB_PASSWORD="yourpassword"         # Windows (PowerShell)
+    export ZYLO_DB_PASSWORD=yourpassword         # macOS / Linux
 
 ### 5. Add songs
 
@@ -117,7 +115,7 @@ The song name shown in results is the file name, so name files like `Artist - Ti
    python matching.py
    ```
 3. Press **Enter** to start recording.
-4. Play one of those songs **from your phone**, held near the computer's microphone, for **about 10 seconds**.
+4. Play one of those songs from your phone, held near the computer’s microphone, for at least 3 seconds.
 5. Press **Enter** to stop.
 
 **First run:** after you stop recording, ZYLO converts and fingerprints every song in `database/orgFiles/` before matching. This takes roughly 2–3 seconds per song, and the terminal is quiet while it works.
@@ -212,7 +210,7 @@ The `idx_hash` index makes hash lookups fast even with millions of rows.
 | `Error: mp3Files directory not found` | Create `database/orgFiles/` and add songs. |
 | `FileNotFoundError` raised from a `subprocess.call` line | FFmpeg was not found. Install it (see step 2) or put `ffmpeg.exe` in `downloaders/`. |
 | `Recording too quiet` | Raise the microphone volume in your OS sound settings and hold the music source closer. |
-| `Recording too short` | Record at least 3 seconds; 8–10 seconds gives the most reliable results. |
+| `Recording too short` | Record at least 3 seconds. Clips match reliably from 3 seconds when the recording is loud and the room is fairly quiet. |
 | Wrong song or `No match found` | Play the song from a **separate device** (phone/speaker). Laptops often apply echo cancellation and noise suppression that remove the computer's own audio and music from the mic. Also check the song is actually in `database/orgFiles/`. |
 | First run seems stuck | It is fingerprinting your library — roughly 2–3 seconds per song. Start with a few songs. |
 
