@@ -205,7 +205,7 @@ The `idx_hash` index makes hash lookups fast even with millions of rows.
 
 | Problem | Fix |
 |---|---|
-| `Error: could not connect to database.` | Make sure PostgreSQL is running, the password in `databaseconn.py` is correct, and the `SHAZAM` database exists (step 3). |
+| `Error: could not connect to database.` | Make sure PostgreSQL is running, `ZYLO_DB_PASSWORD` is set in the terminal you're running from (step 4), and the `SHAZAM` database exists (step 3). |
 | `relation "songs" does not exist` | The tables haven't been created — run the SQL in step 3 on the `SHAZAM` database. |
 | `Error: mp3Files directory not found` | Create `database/orgFiles/` and add songs. |
 | `FileNotFoundError` raised from a `subprocess.call` line | FFmpeg was not found. Install it (see step 2) or put `ffmpeg.exe` in `downloaders/`. |
