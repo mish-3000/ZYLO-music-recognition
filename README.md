@@ -213,6 +213,7 @@ The `idx_hash` index makes hash lookups fast even with millions of rows.
 | `Recording too short` | Record at least 3 seconds. Clips match reliably from 3 seconds when the recording is loud and the room is fairly quiet. |
 | Wrong song or `No match found` | Play the song from a **separate device** (phone/speaker). Laptops often apply echo cancellation and noise suppression that remove the computer's own audio and music from the mic. Also check the song is actually in `database/orgFiles/`. |
 | First run seems stuck | It is fingerprinting your library — roughly 2–3 seconds per song. Start with a few songs. |
+Wrong song even with clean audio | ZYLO only recognises the exact recording in your library. Remixes, sped-up edits and other uploads of the same song fingerprint differently.
 
 ---
 
