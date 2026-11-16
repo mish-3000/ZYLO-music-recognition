@@ -4,7 +4,7 @@ from psycopg.rows import dict_row
 from test import allHashes
 
 try:
-    conn = psycopg.connect(host="localhost", dbname="SHAZAM", user="postgres", password="12345678", port="5432", row_factory=dict_row)
+    conn = psycopg.connect(host="localhost", dbname="SHAZAM", user="postgres", password=os.environ.get("ZYLO_DB_PASSWORD", ""), port="5432", row_factory=dict_row)
 except psycopg.OperationalError as e:
     print("Error: could not connect to database.")
     print(f"Details: {e}")

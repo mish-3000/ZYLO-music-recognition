@@ -1,5 +1,6 @@
 import psycopg
 from psycopg.rows import dict_row
+import os
 
 conn = psycopg.connect(host="localhost", dbname="SHAZAM", user="postgres", password="12345678", port="5432", row_factory=dict_row)
 cursor = conn.cursor()
