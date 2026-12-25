@@ -220,3 +220,7 @@ Wrong song even with clean audio | ZYLO only recognises the exact recording in y
 ## Tech stack
 
 Python · NumPy · SciPy · PostgreSQL (psycopg 3) · sounddevice · soundfile · wavio · FFmpeg
+
+
+## Read the blog here
+https://dev.to/missteaaa/my-shazam-clone-told-me-ed-sheeran-was-actually-taylor-swift-in-the-hood-cnh
